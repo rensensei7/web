@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+  <defs>
+    <linearGradient id="hall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5dfd1"/><stop offset="1" stop-color="#aaa99c"/></linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#816d59"/><stop offset="1" stop-color="#594c40"/></linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f1d6a6"/><stop offset="1" stop-color="#b87d59"/></linearGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#hall)"/>
+  <path d="M0 535 1200 485V680H0Z" fill="#8c8374"/>
+  <path d="M140 0H710V560H140Z" fill="#c8c0b0"/>
+  <path d="M180 0H680V535H180Z" fill="url(#door)"/>
+  <path d="M205 25H655V510H205Z" fill="#6d5b4a" stroke="#a28a6f" stroke-width="9"/>
+  <path d="M230 50H630V485H230Z" fill="#75604d"/>
+  <path d="M710 0H820V555H710Z" fill="#f1e7d5" opacity=".6"/>
+  <path d="M725 0H1200V520H725Z" fill="url(#warm)" opacity=".34"/>
+  <path d="M710 0H850V555H710Z" fill="#fff0d2" opacity=".42"/>
+  <circle cx="600" cy="275" r="9" fill="#d6b77c"/>
+  <path d="M850 0 1200 0V520L850 555Z" fill="#f3d7a9" opacity=".15"/>
+  <path d="M835 555 1200 510V680H835Z" fill="#d6b991" opacity=".38"/>
+  <path d="M0 535 710 560 1200 485" fill="none" stroke="#716a5e" stroke-width="8" opacity=".6"/>
+  <rect x="0" y="0" width="1200" height="680" fill="#51473c" opacity=".08"/>
+</svg>

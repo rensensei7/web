@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("ruang-cerita-theme") === "light" ? "light" : "dark";
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <script>
+    // Tandai halaman terkunci sebelum konten tampil (PIN diminta sekali per sesi tab).
+    (function () {
+      try {
+        if (sessionStorage.getItem("ruang-cerita-pin") !== "ok") document.documentElement.classList.add("pin-locked");
+      } catch (error) {
+        document.documentElement.classList.add("pin-locked");
+      }
+    })();
+  </script>
+  <meta name="theme-color" content="#151a16">
+  <meta name="description" content="Kumpulan cerita dan novel karya Ren Sensei.">
+  <title>Ren Sensei — Katalog Cerita</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="catalog">
+  <div class="pin-overlay" id="pin-overlay">
+    <section class="login-card pin-card" role="dialog" aria-modal="true" aria-labelledby="pin-title" aria-describedby="pin-description">
+      <p class="eyebrow">AREA KHUSUS</p>
+      <h2 id="pin-title">Masukkan PIN</h2>
+      <p class="login-description" id="pin-description">Masukkan 4 digit PIN untuk membuka halaman Stories.</p>
+      <form id="pin-form" class="login-form" autocomplete="off" novalidate>
+        <div class="pin-fields" id="pin-fields" role="group" aria-label="PIN empat digit">
+          <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 1">
+          <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 2">
+          <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 3">
+          <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 4">
+        </div>
+        <p class="login-error pin-error" id="pin-error" role="alert" aria-live="polite"></p>
+        <button class="login-submit" type="submit">Masuk <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+  </div>
+  <div id="site-header"></div>
+  <main class="page-shell">
+    <section aria-labelledby="catalog-heading" class="catalog-section">
+      <div class="section-heading">
+        <h1 id="catalog-heading">Ren Sensei Stories: <span id="story-total">0</span></h1>
+      </div>
+      <div id="novel-grid" class="novel-grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <span class="empty-icon">⌕</span>
+        <h2>Belum ada cerita</h2>
+        <p>Belum ada novel yang ditampilkan saat ini.</p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/pin-gate.js"></script>
+</body>
+</html>
